@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="todo2.css">
+</head>
+<body>
+
+<div class="app">
+    <h1>📝 My Todo List</h1>
+
+    <div class="input-group">
+        <input id="input" type="text" placeholder="Add a new task..." />
+        <button id="add" onclick="add()">Add</button>
+    </div>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+    const list = document.getElementById("list");
+    const input = document.getElementById("input");
+
+    function add() {
+        if (input.value.trim() === "") return;
+
+        const li = document.createElement("li");
+        li.innerHTML = `
+            <span>${input.value}</span>
+            <button class="delete" onclick="deleteitem(event)">✖</button>
+        `;
+        list.appendChild(li);
+        input.value = "";
+    }
+
+    function deleteitem(event) {
+        event.target.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>
